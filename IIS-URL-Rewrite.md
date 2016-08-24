@@ -7,18 +7,18 @@ If you are IIS 7+ user and would like to use URL Rewriting, you have to install 
 <configuration>
     <system.webServer>
         <directoryBrowse enabled="false" />
-		<rewrite>
-    <rules>
-        <rule name="PHP Rewrite" stopProcessing="true">
-            <match url="^(.*)$" />
-            <conditions logicalGrouping="MatchAll">
-                <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
-                <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
-            </conditions>
-            <action type="Rewrite" url="/index.php" />
-        </rule>
-    </rules>
-</rewrite>
+        <rewrite>
+            <rules>
+                <rule name="PHP Rewrite" stopProcessing="true">
+                    <match url="^(.*)$" />
+                    <conditions logicalGrouping="MatchAll">
+                        <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
+                        <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
+                    </conditions>
+                    <action type="Rewrite" url="/index.php" />
+                </rule>
+            </rules>
+        </rewrite>
     </system.webServer>
 </configuration>
 ```
